@@ -118,7 +118,13 @@ Ver [06 · Cooperativo](06-cooperativo.md).
 
 ## Límites del plan gratuito a tener en cuenta
 
-- Pausa del proyecto tras **7 días sin uso** (reactivar con *Restore project*).
+- Pausa del proyecto tras **7 días sin uso** (pasó en diciembre de 2026: su dirección deja de existir y no hay cuentas,
+  guardado, ranking ni cooperativo). Se reactiva en el panel de Supabase con *Resume project*; tarda unos 5 minutos y
+  conserva los datos.
+- Para evitarlo, `.github/workflows/mantener-supabase.yml` hace cada día una lectura mínima del ranking
+  (`scripts/mantener-supabase.sh`, con la clave pública). Si no responde, la tarea falla y GitHub avisa por correo. No es
+  una garantía: solo el plan de pago asegura que no se pause. El repo es público y GitHub apaga las tareas programadas
+  tras 60 días sin cambios, así que la tarea se vuelve a activar a sí misma.
 - 500 MB de base de datos; Realtime con límites de mensajes y conexiones simultáneas (suficiente para un
   juego entre amigos; el cooperativo usa P2P para no gastar mensajes).
 
